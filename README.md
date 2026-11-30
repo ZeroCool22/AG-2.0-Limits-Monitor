@@ -4,6 +4,8 @@
 
 ---
 
+<a id="english"></a>
+
 ## <img src="https://i.imgur.com/5pMWd0V.png" width="22" align="absmiddle" /> English
 
 Real-time **5-hour** and **weekly** model quota HUD for **Antigravity 2.0** (Gemini, Claude & GPT models), built as an Antigravity Plugin + MCP App.
@@ -62,6 +64,8 @@ pnpm run build
 ```
 
 ---
+
+<a id="español"></a>
 
 ## <img src="https://i.imgur.com/MK5EPMW.png" width="22" align="absmiddle" /> Español
 
