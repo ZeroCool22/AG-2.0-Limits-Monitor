@@ -29,9 +29,15 @@ Real-time **5-hour** and **weekly** model quota HUD for **Antigravity 2.0** (Gem
 
 ### Installation (1 Command)
 
-#### Windows (PowerShell)
+#### Windows 
+
+(PowerShell)
 ```powershell
 git clone --depth 1 https://github.com/ZeroCool22/AG-2.0-Limits-Monitor.git "$env:USERPROFILE\.gemini\config\plugins\antigravity-limits-monitor"
+```
+(CMD)
+```cmd
+git clone --depth 1 https://github.com/ZeroCool22/AG-2.0-Limits-Monitor.git "%USERPROFILE%\.gemini\config\plugins\antigravity-limits-monitor"
 ```
 
 #### Linux / macOS
