@@ -45,7 +45,7 @@ git clone --depth 1 https://github.com/ZeroCool22/AG-2.0-Limits-Monitor.git "%US
 git clone --depth 1 https://github.com/ZeroCool22/AG-2.0-Limits-Monitor.git ~/.gemini/config/plugins/antigravity-limits-monitor
 ```
 
-Antigravity 2.0 discovers the plugin automatically (no restart required).
+Restart Antigravity 2.0 after installing
 
 ### Usage
 
@@ -87,9 +87,15 @@ HUD en tiempo real para monitorear las cuotas de **5 horas** y **semanal** en **
 
 ### Instalación (1 Comando)
 
-#### Windows (PowerShell)
+#### Windows 
+
+(PowerShell)
 ```powershell
 git clone --depth 1 https://github.com/ZeroCool22/AG-2.0-Limits-Monitor.git "$env:USERPROFILE\.gemini\config\plugins\antigravity-limits-monitor"
+```
+(CMD)
+```cmd
+git clone --depth 1 https://github.com/ZeroCool22/AG-2.0-Limits-Monitor.git "%USERPROFILE%\.gemini\config\plugins\antigravity-limits-monitor"
 ```
 
 #### Linux / macOS
@@ -97,7 +103,7 @@ git clone --depth 1 https://github.com/ZeroCool22/AG-2.0-Limits-Monitor.git "$en
 git clone --depth 1 https://github.com/ZeroCool22/AG-2.0-Limits-Monitor.git ~/.gemini/config/plugins/antigravity-limits-monitor
 ```
 
-Antigravity 2.0 detecta el plugin automáticamente (sin reiniciar).
+"Reiniciá Antigravity 2.0 después de instalarlo
 
 ### Uso
 
