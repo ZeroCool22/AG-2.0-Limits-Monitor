@@ -1,10 +1,10 @@
 # Antigravity Limits Monitor (Antigravity 2.0 Plugin)
 
-[English](#english) · [Español](#español)
+[<img src="https://i.imgur.com/5pMWd0V.png" width="20" align="absmiddle" /> English](#english) · [<img src="https://i.imgur.com/MK5EPMW.png" width="20" align="absmiddle" /> Español](#español)
 
 ---
 
-## English
+## <img src="https://i.imgur.com/5pMWd0V.png" width="22" align="absmiddle" /> English
 
 Real-time **5-hour** and **weekly** model quota HUD for **Antigravity 2.0** (Gemini, Claude & GPT models), built as an Antigravity Plugin + MCP App.
 
@@ -29,13 +29,14 @@ Real-time **5-hour** and **weekly** model quota HUD for **Antigravity 2.0** (Gem
 
 ### Installation (1 Command)
 
-#### Windows 
+#### Windows
 
-(PowerShell)
+**(PowerShell)**
 ```powershell
 git clone --depth 1 https://github.com/ZeroCool22/AG-2.0-Limits-Monitor.git "$env:USERPROFILE\.gemini\config\plugins\antigravity-limits-monitor"
 ```
-(CMD)
+
+**(CMD)**
 ```cmd
 git clone --depth 1 https://github.com/ZeroCool22/AG-2.0-Limits-Monitor.git "%USERPROFILE%\.gemini\config\plugins\antigravity-limits-monitor"
 ```
@@ -45,7 +46,7 @@ git clone --depth 1 https://github.com/ZeroCool22/AG-2.0-Limits-Monitor.git "%US
 git clone --depth 1 https://github.com/ZeroCool22/AG-2.0-Limits-Monitor.git ~/.gemini/config/plugins/antigravity-limits-monitor
 ```
 
-Restart Antigravity 2.0 after installing
+Restart **Antigravity 2.0** after installing so the plugin appears in the menu.
 
 ### Usage
 
@@ -62,7 +63,7 @@ pnpm run build
 
 ---
 
-## Español
+## <img src="https://i.imgur.com/MK5EPMW.png" width="22" align="absmiddle" /> Español
 
 HUD en tiempo real para monitorear las cuotas de **5 horas** y **semanal** en **Antigravity 2.0** (modelos Gemini, Claude y GPT), desarrollado como Plugin de Antigravity + MCP App.
 
@@ -87,13 +88,14 @@ HUD en tiempo real para monitorear las cuotas de **5 horas** y **semanal** en **
 
 ### Instalación (1 Comando)
 
-#### Windows 
+#### Windows
 
-(PowerShell)
+**(PowerShell)**
 ```powershell
 git clone --depth 1 https://github.com/ZeroCool22/AG-2.0-Limits-Monitor.git "$env:USERPROFILE\.gemini\config\plugins\antigravity-limits-monitor"
 ```
-(CMD)
+
+**(CMD)**
 ```cmd
 git clone --depth 1 https://github.com/ZeroCool22/AG-2.0-Limits-Monitor.git "%USERPROFILE%\.gemini\config\plugins\antigravity-limits-monitor"
 ```
@@ -103,7 +105,7 @@ git clone --depth 1 https://github.com/ZeroCool22/AG-2.0-Limits-Monitor.git "%US
 git clone --depth 1 https://github.com/ZeroCool22/AG-2.0-Limits-Monitor.git ~/.gemini/config/plugins/antigravity-limits-monitor
 ```
 
-"Reiniciá Antigravity 2.0 después de instalarlo
+Reiniciá **Antigravity 2.0** después de instalarlo para que aparezca en el menú.
 
 ### Uso
 
