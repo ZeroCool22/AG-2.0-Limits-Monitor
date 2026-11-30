@@ -1,5 +1,8 @@
 # Antigravity Limits Monitor (Antigravity 2.0 Plugin)
 
+<img width="1919" height="1079" alt="Screenshot_29" src="https://github.com/user-attachments/assets/eacc8d33-0093-4617-b52d-b67e2d7c865a" />
+
+
 [<img src="https://i.imgur.com/5pMWd0V.png" width="20" align="absmiddle" /> English](#english) · [<img src="https://i.imgur.com/MK5EPMW.png" width="20" align="absmiddle" /> Español](#español)
 
 ---
