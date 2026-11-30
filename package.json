@@ -1,0 +1,24 @@
+{
+  "name": "antigravity-limits-monitor-mcp",
+  "version": "1.0.0",
+  "description": "MCP App plugin for Antigravity 2.0 showing real-time 5-hour and weekly model quota.",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build:ui": "esbuild src/ui.ts --bundle --outfile=dist/ui.bundle.js --format=iife --platform=browser --minify",
+    "build:html": "node scripts/inline-html.js",
+    "build:server": "esbuild src/server.ts --bundle --outfile=dist/server.js --format=cjs --platform=node --minify",
+    "build": "pnpm --config.verify-deps-before-run=false run build:ui && pnpm --config.verify-deps-before-run=false run build:html && pnpm --config.verify-deps-before-run=false run build:server"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^1.0.0",
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.0"
+  }
+}

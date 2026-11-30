@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antigravity Limits</title>
+  <style>
+    :root {
+      --bg-base: #090a0d;
+      --card-bg: #111217;
+      --card-inner: #0c0d11;
+      --orange: #ff6b00;
+      --orange-bright: #ff8533;
+      --orange-soft: rgba(255, 107, 0, 0.12);
+      --orange-border: rgba(255, 107, 0, 0.28);
+      --text-main: #f3f4f6;
+      --text-muted: #8b909a;
+      --mono: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, monospace;
+      --sans: var(--font-sans, 'Segoe UI', Inter, system-ui, sans-serif);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--sans);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 20% 0%, rgba(255, 107, 0, 0.08), transparent 45%),
+        radial-gradient(rgba(255, 107, 0, 0.13) 1px, transparent 1px);
+      background-size: 100% 100%, 22px 22px;
+      color: var(--text-main);
+      padding: 16px;
+      min-height: 100vh;
+      line-height: 1.45;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    #hud-root {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .topbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 107, 0, 0.3);
+    }
+    .topbar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .brand-icon {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      background: var(--orange);
+      color: #090a0d;
+      display: grid; place-items: center;
+      font-size: 16px; font-weight: 900;
+      box-shadow: 0 0 16px rgba(255, 107, 0, 0.35);
+    }
+    .brand h1 {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+    }
+    .brand p {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .actions { display: flex; align-items: center; gap: 8px; }
+    .opacity-wrap { position: relative; }
+    .opacity-popover {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      max-width: calc(100vw - 20px);
+      background: #14161d;
+      border: 1px solid rgba(255, 107, 0, 0.45);
+      border-radius: 9px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+      white-space: nowrap;
+    }
+    .opacity-popover.open { display: flex; }
+    .opacity-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 110px;
+      min-width: 60px;
+      flex: 1;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      outline: none;
+      cursor: pointer;
+    }
+    .opacity-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--orange);
+      border: 2px solid #090a0d;
+      box-shadow: 0 0 8px rgba(255, 107, 0, 0.6);
+      cursor: pointer;
+    }
+    .opacity-val {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--orange-bright);
+      min-width: 34px;
+      text-align: right;
+    }
+    button {
+      font-family: var(--mono);
+      cursor: pointer;
+      border: 1px solid var(--orange-border);
+      background: #15171e;
+      color: var(--text-main);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    button:hover {
+      border-color: var(--orange);
+      background: var(--orange-soft);
+      color: var(--orange-bright);
+    }
+    .btn-primary {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #090a0d;
+      padding: 7px 16px;
+    }
+    .btn-primary:hover {
+      background: var(--orange-bright);
+      color: #090a0d;
+    }
+    .meta-strip {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px;
+    }
+    .plan-wrap { display: flex; align-items: center; gap: 10px; }
+    .plan-badge {
+      font-family: var(--mono);
+      background: var(--orange-soft);
+      border: 1px solid rgba(255, 107, 0, 0.45);
+      color: var(--orange-bright);
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .live-dot {
+      font-family: var(--mono);
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 10.5px; font-weight: 700;
+      color: #fbbf24;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .live-dot i {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #fbbf24;
+      box-shadow: 0 0 8px rgba(251, 191, 36, 0.65);
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.4; transform:scale(0.82); } }
+    .credits-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chip {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--text-muted);
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+    .chip strong { color: var(--orange-bright); }
+    .groups-stack { display: flex; flex-direction: column; gap: 12px; }
+    .glass-card {
+      background: var(--card-bg);
+      border: 1px solid var(--orange-border);
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    .accent-gemini,
+    .accent-claude {
+      border-bottom: 2px solid var(--orange);
+    }
+    .group-summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .group-summary::-webkit-details-marker,
+    .models-summary::-webkit-details-marker { display: none; }
+    .group-chevron {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--orange-bright);
+      transition: transform 0.18s ease;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    details:not([open]) > summary .group-chevron {
+      transform: rotate(-90deg);
+    }
+    .group-header h2 {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+    .group-desc { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .buckets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px; margin-top: 12px;
+    }
+    .bucket-card {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 12px;
+      background: var(--card-inner);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 10px;
+    }
+    .ring-wrap { position: relative; width: 68px; height: 68px; flex-shrink: 0; }
+    .ring-svg { width: 68px; height: 68px; transform: rotate(-90deg); }
+    .ring-track { fill: none; stroke: rgba(255, 255, 255, 0.08); stroke-width: 6; }
+    .ring-progress { fill: none; stroke-width: 6; stroke-linecap: round; transition: stroke-dashoffset 0.5s ease; }
+    .ring-center { position: absolute; inset: 0; display: grid; place-items: center; }
+    .ring-pct {
+      font-family: var(--mono);
+      font-size: 15px; font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+    }
+    .ring-pct small { font-size: 10px; font-weight: 600; opacity: 0.7; }
+    .bucket-info { flex: 1; min-width: 0; }
+    .bucket-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .bucket-title {
+      font-family: var(--mono);
+      font-size: 11.5px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.03em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .bar-track {
+      height: 6px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden; margin-bottom: 7px;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.5s ease; }
+    .bucket-meta {
+      font-family: var(--mono);
+      font-size: 10.5px; color: var(--text-muted);
+      display: flex; gap: 5px; flex-wrap: wrap;
+    }
+    .bucket-meta strong { color: #ffffff; }
+    .models-summary {
+      font-family: var(--mono);
+      list-style: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--orange-bright);
+    }
+    .models-list {
+      margin-top: 10px; display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 8px; border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 12px;
+    }
+    .model-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; font-size: 11.5px; padding: 7px 10px; border-radius: 8px;
+      background: var(--card-inner); border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .model-name { color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .model-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .mini-bar { width: 52px; height: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+    .mini-bar-fill { height: 100%; border-radius: 999px; }
+    .model-pct { font-family: var(--mono); width: 34px; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .hud-footer {
+      font-family: var(--mono);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 10.5px; padding: 2px;
+      letter-spacing: 0.03em;
+    }
+    .muted { color: var(--text-muted); }
+    .warn-inline { color: #fbbf24; }
+    .loading-card, .error-card {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      gap: 10px; padding: 28px 16px;
+    }
+    .error-icon {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: rgba(239, 68, 68, 0.16); border: 1px solid #ef4444;
+      color: #fca5a5; display: grid; place-items: center; font-weight: 800; font-size: 18px;
+    }
+    .spinner {
+      width: 28px; height: 28px; border: 3px solid rgba(255, 107, 0, 0.18);
+      border-top-color: var(--orange); border-radius: 50%; animation: spin 0.75s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="topbar-head">
+        <div class="brand">
+          <div class="brand-icon">✦</div>
+          <div>
+            <h1 id="hdr-title">Antigravity Limits</h1>
+            <p id="hdr-sub">Real-time model quota HUD</p>
+          </div>
+        </div>
+        <button id="btn-lang" title="Language">EN</button>
+      </div>
+      <div class="actions">
+        <div class="opacity-wrap" id="opacity-wrap">
+          <button id="btn-opacity">◐ Opacity</button>
+          <div class="opacity-popover" id="opacity-popover">
+            <input type="range" class="opacity-slider" id="opacity-slider" min="30" max="100" step="1" value="100" />
+            <span class="opacity-val" id="opacity-val">100%</span>
+          </div>
+        </div>
+        <button id="btn-mode">Remaining %</button>
+        <button id="btn-refresh">↻ Refresh</button>
+      </div>
+    </header>
+    <div id="hud-root">
+      <div class="glass-card loading-card">
+        <div class="spinner"></div>
+        <p class="muted">Connecting to Antigravity Hub...</p>
+      </div>
+    </div>
+  </div>
+  <!-- INLINE_SCRIPT -->
+</body>
+</html>
